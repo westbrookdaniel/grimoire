@@ -1,0 +1,359 @@
+{
+  "image": "gems_sheet.png",
+  "size": {
+    "w": 144,
+    "h": 120
+  },
+  "origin": "top-left",
+  "cell_size": {
+    "w": 24,
+    "h": 24
+  },
+  "families": [
+    "ember",
+    "sun",
+    "jade",
+    "frost",
+    "aether"
+  ],
+  "marks": [
+    "plain",
+    "h",
+    "v",
+    "o",
+    "f",
+    "x"
+  ],
+  "cells": [
+    {
+      "family": "ember",
+      "mark": "plain",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "ember",
+      "mark": "h",
+      "rect": {
+        "x": 24,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "ember",
+      "mark": "v",
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "ember",
+      "mark": "o",
+      "rect": {
+        "x": 72,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "ember",
+      "mark": "f",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "ember",
+      "mark": "x",
+      "rect": {
+        "x": 120,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "sun",
+      "mark": "plain",
+      "rect": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "sun",
+      "mark": "h",
+      "rect": {
+        "x": 24,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "sun",
+      "mark": "v",
+      "rect": {
+        "x": 48,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "present": false
+    },
+    {
+      "family": "sun",
+      "mark": "o",
+      "rect": {
+        "x": 72,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "sun",
+      "mark": "f",
+      "rect": {
+        "x": 96,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "sun",
+      "mark": "x",
+      "rect": {
+        "x": 120,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "present": false
+    },
+    {
+      "family": "jade",
+      "mark": "plain",
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "jade",
+      "mark": "h",
+      "rect": {
+        "x": 24,
+        "y": 48,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "jade",
+      "mark": "v",
+      "rect": {
+        "x": 48,
+        "y": 48,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "jade",
+      "mark": "o",
+      "rect": {
+        "x": 72,
+        "y": 48,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "jade",
+      "mark": "f",
+      "rect": {
+        "x": 96,
+        "y": 48,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "jade",
+      "mark": "x",
+      "rect": {
+        "x": 120,
+        "y": 48,
+        "w": 24,
+        "h": 24
+      },
+      "present": false
+    },
+    {
+      "family": "frost",
+      "mark": "plain",
+      "rect": {
+        "x": 0,
+        "y": 72,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "frost",
+      "mark": "h",
+      "rect": {
+        "x": 24,
+        "y": 72,
+        "w": 24,
+        "h": 24
+      },
+      "present": false
+    },
+    {
+      "family": "frost",
+      "mark": "v",
+      "rect": {
+        "x": 48,
+        "y": 72,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "frost",
+      "mark": "o",
+      "rect": {
+        "x": 72,
+        "y": 72,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "frost",
+      "mark": "f",
+      "rect": {
+        "x": 96,
+        "y": 72,
+        "w": 24,
+        "h": 24
+      },
+      "present": false
+    },
+    {
+      "family": "frost",
+      "mark": "x",
+      "rect": {
+        "x": 120,
+        "y": 72,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "aether",
+      "mark": "plain",
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "aether",
+      "mark": "h",
+      "rect": {
+        "x": 24,
+        "y": 96,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "aether",
+      "mark": "v",
+      "rect": {
+        "x": 48,
+        "y": 96,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "aether",
+      "mark": "o",
+      "rect": {
+        "x": 72,
+        "y": 96,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    },
+    {
+      "family": "aether",
+      "mark": "f",
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 24,
+        "h": 24
+      },
+      "present": false
+    },
+    {
+      "family": "aether",
+      "mark": "x",
+      "rect": {
+        "x": 120,
+        "y": 96,
+        "w": 24,
+        "h": 24
+      },
+      "present": true
+    }
+  ]
+}
