@@ -36,7 +36,7 @@ class Director {
     if (!this.base) { this.stack = [s]; s.t = 0; s.enter(); return; }
     if (this.wipe) { this.wipe.next = s; return; }
     sfx.whoosh();
-    this.wipe = { t: 0, dur: reducedMotion() ? 360 : 640, next: s, switched: false, style: reducedMotion() ? 'fade' : 'diamond', ox: origin?.[0] ?? view.W / 2, oy: origin?.[1] ?? view.H / 2 };
+    this.wipe = { t: 0, dur: reducedMotion() ? 360 : 480, next: s, switched: false, style: reducedMotion() ? 'fade' : 'diamond', ox: origin?.[0] ?? view.W / 2, oy: origin?.[1] ?? view.H / 2 };
   }
   push(s: Scene) { this.stack.push(s); s.t = 0; s.enter(); }
   pop() { const s = this.stack.pop(); s?.leave(); }
@@ -63,6 +63,9 @@ class Director {
       this.stack = [w.next]; w.next.t = 0; w.next.enter();
     }
     const k = w.t < half ? w.t / half : 1 - (w.t - half) / half;   // 0 -> 1 -> 0 coverage
+    // the diamond curve already covers everything by k = 0.72; running past that left
+    // the screen frozen fully covered for ~200 ms mid-wipe. Stop there instead.
+    const kd = k * 0.72;
     if (w.style === 'fade') {
       withAlpha(ease.out(Math.min(1, k)), () => rect(0, 0, view.W, view.H, C.ink));
     } else {
@@ -73,7 +76,7 @@ class Director {
       for (let y = -T; y < view.H + T; y += T) for (let x = -T; x < view.W + T; x += T) {
         const cx = x + 12, cy = y + 12;
         const d = (Math.abs(cx - w.ox) + Math.abs(cy - w.oy)) / maxD;
-        const local = Math.min(1, Math.max(0, (k * 1.55 - d * 0.55)));
+        const local = Math.min(1, Math.max(0, (kd * 1.55 - d * 0.55)));
         const r = Math.round(ease.out(local) * 18);
         if (r <= 0) continue;
         ctx.drawImage(stamps[r], cx - 18, cy - 18);
