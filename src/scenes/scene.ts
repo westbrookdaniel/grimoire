@@ -55,19 +55,16 @@ class Director {
 
   private drawWipe(dt: number) {
     const w = this.wipe!;
-    // cap the step so a heavy enter() on the switch frame can't make the reveal jump
-    w.t += Math.min(dt, 34);
-    const half = w.dur * 0.45;     // cover a touch quicker than the reveal
+    w.t += dt;
+    const half = w.dur / 2;
     if (!w.switched && w.t >= half) {
       w.switched = true;
       for (const s of this.stack) s.leave();
       this.stack = [w.next]; w.next.t = 0; w.next.enter();
     }
-    const covering = w.t < half;
-    // cover: 0 -> 1. reveal: 0 -> 1 progress of the diamonds shrinking away.
-    const k = covering ? w.t / half : Math.min(1, (w.t - half) / (w.dur - half));
+    const k = w.t < half ? w.t / half : 1 - (w.t - half) / half;   // 0 -> 1 -> 0 coverage
     if (w.style === 'fade') {
-      withAlpha(covering ? ease.out(k) : 1 - ease.out(k), () => rect(0, 0, view.W, view.H, C.ink));
+      withAlpha(ease.out(Math.min(1, k)), () => rect(0, 0, view.W, view.H, C.ink));
     } else {
       // diamonds grow tile by tile, delayed by distance from the origin. Each radius is
       // pre-rendered once, so a frame is one drawImage per tile.
@@ -77,10 +74,7 @@ class Director {
         const cx = x + 12, cy = y + 12;
         const d = (Math.abs(cx - w.ox) + Math.abs(cy - w.oy)) / maxD;
         const local = Math.min(1, Math.max(0, (k * 1.55 - d * 0.55)));
-        // both halves decelerate into rest: grow fast then settle full, shrink fast
-        // then settle to nothing. (Running the cover curve backwards held the screen
-        // shut and then popped it open, which read as a stall.)
-        const r = Math.round((covering ? ease.out(local) : 1 - ease.out(local)) * 18);
+        const r = Math.round(ease.out(local) * 18);
         if (r <= 0) continue;
         ctx.drawImage(stamps[r], cx - 18, cy - 18);
       }
